@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="人工智能应用课程笔记：AI 工具分工、Deep Research、RAG、Obsidian、Codex 与 GitHub。">
+  <meta name="theme-color" content="#f5f2ea">
+  <title>AI 应用课 · 学习笔记</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#course-content">跳到课程内容</a>
+  <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="返回页面顶部">
+      <span class="brand-mark" aria-hidden="true">AI</span>
+      <span>应用课笔记</span>
+    </a>
+    <nav class="top-nav" aria-label="主导航">
+      <a href="#roadmap">课程方法</a>
+      <a href="#course-content">学习笔记</a>
+      <a href="#chapter-08">课后行动</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" id="search-toggle" type="button" aria-label="搜索笔记" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5"></circle>
+          <path d="m16 16 4 4"></path>
+        </svg>
+      </button>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="切换深色模式">
+        <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path>
+        </svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5a8.5 8.5 0 1 0 11.7 11.7Z"></path>
+        </svg>
+      </button>
+      <button class="mobile-menu-button" id="mobile-menu-button" type="button" aria-label="打开章节导航" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-orbit orbit-one" aria-hidden="true"></div>
+      <div class="hero-orbit orbit-two" aria-hidden="true"></div>
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="eyebrow"><span></span>Artificial Intelligence in Practice</p>
+        <h1>AI 工具应用课<br><em>学习笔记</em></h1>
+        <p class="hero-lead">学习和使用各种 AI 工具，理解不同工具的分工并按需取用；掌握一套“获取知识 → 结构化整理 → 永久沉淀”的闭环方法论。</p>
+        <div class="hero-actions">
+          <a class="primary-button" href="#roadmap">查看课程笔记 <span aria-hidden="true">↘</span></a>
+          <button class="text-button" id="continue-button" type="button">继续上次进度 <span>→</span></button>
+        </div>
+      </div>
+
+      <aside class="hero-panel" aria-label="课程概览">
+        <div class="panel-topline">
+          <span>KNOWLEDGE LOOP</span>
+          <span class="live-dot">课程笔记</span>
+        </div>
+        <div class="neural-map" aria-hidden="true">
+          <svg viewBox="0 0 430 250" role="img">
+            <defs>
+              <linearGradient id="nodeGradient" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ff7d55"/>
+                <stop offset="100%" stop-color="#ffce62"/>
+              </linearGradient>
+            </defs>
+            <g class="network-lines">
+              <path d="M48 128 133 74 218 126 305 55 382 103"></path>
+              <path d="M48 128 133 191 218 126 305 196 382 103"></path>
+              <path d="M133 74 133 191M305 55 305 196M218 126 382 103"></path>
+            </g>
+            <g class="network-nodes">
+              <circle cx="48" cy="128" r="8"></circle>
+              <circle cx="133" cy="74" r="6"></circle>
+              <circle cx="133" cy="191" r="6"></circle>
+              <circle cx="218" cy="126" r="12" class="core-node"></circle>
+              <circle cx="305" cy="55" r="6"></circle>
+              <circle cx="305" cy="196" r="6"></circle>
+              <circle cx="382" cy="103" r="8"></circle>
+            </g>
+          </svg>
+          <div class="map-label label-input">获取知识</div>
+          <div class="map-label label-reason">结构化整理</div>
+          <div class="map-label label-output">永久沉淀</div>
+        </div>
+        <div class="panel-metrics">
+          <div><strong>3</strong><span>知识阶段</span></div>
+          <div><strong>8</strong><span>调研维度</span></div>
+          <div><strong>1</strong><span>实践作品</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="roadmap section-shell" id="roadmap">
+      <div class="section-intro">
+        <p class="section-kicker">Course Method</p>
+        <h2>获取知识<br>结构化整理<br>永久沉淀。</h2>
+        <p>老师主要讲了一套“获取知识 → 结构化整理 → 永久沉淀”的闭环方法论。</p>
+      </div>
+      <div class="principle-grid">
+        <article class="principle-card">
+          <span class="card-index">01</span>
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="21" cy="21" r="11"></circle>
+            <path d="m29 29 9 9M16 21h10M21 16v10"></path>
+          </svg>
+          <h3>获取知识</h3>
+          <p>用 Deep Research 做深度调研，不要只做简单搜索。</p>
+        </article>
+        <article class="principle-card">
+          <span class="card-index">02</span>
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M9 13h30M9 24h30M9 35h30M17 9v30M30 9v30"></path>
+            <circle cx="17" cy="24" r="3"></circle>
+            <circle cx="30" cy="13" r="3"></circle>
+          </svg>
+          <h3>结构化整理</h3>
+          <p>通过双向链接把零散的知识点连成网。</p>
+        </article>
+        <article class="principle-card">
+          <span class="card-index">03</span>
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M10 14 24 7l14 7v20l-14 7-14-7V14Z"></path>
+            <path d="M10 14 24 21l14-7M24 21v20"></path>
+          </svg>
+          <h3>永久沉淀</h3>
+          <p>把自己的专业资料喂给 AI，并保存在 Obsidian 个人知识库中。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="course-shell" id="course-content">
+      <aside class="course-sidebar" aria-label="章节目录">
+        <div class="sidebar-mobile-head">
+          <strong>章节目录</strong>
+          <button id="close-sidebar" type="button" aria-label="关闭章节目录">×</button>
+        </div>
+        <div class="sidebar-title">CONTENTS</div>
+        <nav class="chapter-nav">
+          <a class="active" href="#chapter-01"><span>01</span>课程总览与工具</a>
+          <a href="#chapter-02"><span>02</span>Deep Research</a>
+          <a href="#chapter-03"><span>03</span>RAG 与 Obsidian</a>
+          <a href="#chapter-04"><span>04</span>学习收获</a>
+          <a href="#chapter-05"><span>05</span>Codex 环境配置</a>
+          <a href="#chapter-06"><span>06</span>实践作品 1</a>
+          <a href="#chapter-07"><span>07</span>GitHub 使用</a>
+          <a href="#chapter-08"><span>08</span>复盘与行动</a>
+        </nav>
+        <div class="progress-card">
+          <div class="progress-copy">
+            <span>学习进度</span>
+            <strong id="course-progress">0%</strong>
+          </div>
+          <div class="progress-track"><span id="course-progress-fill"></span></div>
+          <p><span id="completed-count">0</span> / 8 个章节已完成</p>
+        </div>
+      </aside>
+
+      <div class="course-main">
+        <div class="course-toolbar">
+          <div>
+            <p class="section-kicker">Course Notes</p>
+            <h2>人工智能应用课程笔记</h2>
+          </div>
+          <div class="search-wrap" id="search-wrap">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5"></circle>
+              <path d="m16 16 4 4"></path>
+            </svg>
+            <input id="note-search" type="search" placeholder="搜索课程内容…" autocomplete="off" aria-label="搜索笔记">
+            <kbd>ESC</kbd>
+          </div>
+        </div>
+        <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
+
+        <div class="chapter-list" id="chapter-list">
+          <article class="chapter-card" id="chapter-01" data-search="人工智能工具 ChatGPT Gemini Kimi Codex Obsidian 分工 按需取用">
+            <header class="chapter-header">
+              <div class="chapter-number">01</div>
+              <div>
+                <p class="chapter-eyebrow">TOOLS</p>
+                <h3>课程总览与 AI 工具</h3>
+                <p class="chapter-summary">第一节课介绍了当前的各种人工智能工具。</p>
+              </div>
+              <button class="complete-button" type="button" aria-pressed="false" data-chapter="chapter-01">
+                <span class="checkmark" aria-hidden="true">✓</span>
+                <span class="button-label">标记完成</span>
+              </button>
+            </header>
+            <div class="chapter-body">
+              <section class="chapter-wide">
+                <h4>本课提到的工具</h4>
+                <div class="tool-ecosystem">
+                  <div class="tool-card"><span class="tool-logo">GPT</span><strong>ChatGPT</strong></div>
+                  <div class="tool-card"><span class="tool-logo">G</span><strong>Gemini</strong></div>
+                  <div class="tool-card"><span class="tool-logo">K</span><strong>Kimi</strong></div>
+                  <div class="tool-card"><span class="tool-logo">&lt;/&gt;</span><strong>Codex</strong></div>
+                  <div class="tool-card"><span class="tool-logo">O</span><strong>Obsidian</strong></div>
+                </div>
+              </section>
+              <aside class="note-box">
+                <span>课程说明</span>
+                <p>这些人工智能工具各有分工，应按需取用。老师主要讲解了一套“获取知识 → 结构化整理 → 永久沉淀”的闭环方法论。</p>
+              </aside>
+            </div>
+          </article>
+
+          <article class="chapter-card" id="chapter-02" data-search="获取知识 Deep Research 深度调研 领域地图 八个维度 定义边界 发展历程 核心概念 原理机制 主要流派 应用场景 前沿问题 学习路径">
+            <header class="chapter-header">
+              <div class="chapter-number">02</div>
+              <div>
+                <p class="chapter-eyebrow">DEEP RESEARCH</p>
+                <h3>获取知识：Deep Research</h3>
+                <p class="chapter-summary">不要只做简单搜索，让 AI 替你做一轮综述式调研。</p>
+              </div>
+              <button class="complete-button" type="button" aria-pressed="false" data-chapter="chapter-02">
+                <span class="checkmark" aria-hidden="true">✓</span>
+                <span class="button-label">标记完成</span>
+              </button>
+            </header>
+            <div class="chapter-body">
+              <section>
+                <h4>不要只做简单搜索</h4>
+                <p>以前查资料是直接搜问题。AI 时代要让 AI 替你做一轮“综述式调研”（Deep Research）。如果要了解一个陌生领域，不能东看一眼西看一眼，要从八个维度系统性调研。</p>
+              </section>
+              <section>
+                <h4>领域地图的八个维度</h4>
+                <ol class="source-list">
+                  <li><span>1</span><div><strong>定义边界</strong><p>是什么，不是什么</p></div></li>
+                  <li><span>2</span><div><strong>发展历程</strong><p>时间线</p></div></li>
+                  <li><span>3</span><div><strong>核心概念</strong><p>术语</p></div></li>
+                  <li><span>4</span><div><strong>原理机制</strong><p>底层逻辑</p></div></li>
+                  <li><span>5</span><div><strong>主要流派</strong><p>不同解法</p></div></li>
+                  <li><span>6</span><div><strong>应用场景</strong><p>能干嘛</p></div></li>
+                  <li><span>7</span><div><strong>前沿问题</strong><p>难点在哪</p></div></li>
+                  <li><span>8</span><div><strong>学习路径</strong><p>怎么从入门到精通</p></div></li>
+                </ol>
+              </section>
+              <aside class="note-box">
+                <span>重点</span>
+                <p>在使用 AI 调研时，要看它是如何拆解问题、如何寻找信息源、如何交叉验证去伪存真的。这比直接看它给你的答案更重要。</p>
+              </aside>
+            </div>
+          </article>
+
+          <article class="chapter-card" id="chapter-03" data-search="留住知识 RAG 检索增强生成 Obsidian 个人知识库 双向链接 第二大脑 导入资料 切分 存储 提问 检索 生成">
+            <header class="chapter-header">
+              <div class="chapter-number">03</div>
+              <div>
+                <p class="chapter-eyebrow">KNOWLEDGE</p>
+                <h3>留住知识：RAG 与 Obsidian</h3>
+                <p class="chapter-summary">把资料变成可以长期保存和调用的个人知识资产。</p>
+              </div>
+              <button class="complete-button" type="button" aria-pressed="false" data-chapter="chapter-03">
+                <span class="checkmark" aria-hidden="true">✓</span>
+                <span class="button-label">标记完成</span>
+              </button>
+            </header>
+            <div class="chapter-body">
+              <section>
+                <h4>RAG（检索增强生成）</h4>
+                <p>简单说，就是把你自己的专业资料喂给 AI，让 AI 根据你的资料回答问题，而不是凭空乱编。</p>
+                <div class="source-flow">
+                  <span>导入资料</span><i>→</i><span>切分</span><i>→</i><span>存储</span><i>→</i><span>提问</span><i>→</i><span>检索</span><i>→</i><span>生成</span>
+                </div>
+              </section>
+              <section>
+                <h4>Obsidian 个人知识库</h4>
+                <p>不要只用脑子记，要用工具。通过双向链接把零散的知识点连成网，打造自己的“第二大脑”。</p>
+              </section>
+              <aside class="note-box">
+                <span>资料去向</span>
+                <p>把自己的资料保存在 Obsidian 个人知识库中，并通过 RAG 让 AI 基于这些资料进行检索和回答。</p>
+              </aside>
+            </div>
+          </article>
+
+          <article class="chapter-card" id="chapter-04" data-search="学习到了什么 消费者 架构师 知识骨架 找知识 拥有知识 信息焦虑 八维度模板">
+            <header class="chapter-header">
+              <div class="chapter-number">04</div>
+              <div>
+                <p class="chapter-eyebrow">TAKEAWAYS</p>
+                <h3>这节课学习到了什么</h3>
+                <p class="chapter-summary">抛开软件和工具，这节课带来的三点认知转变。</p>
+              </div>
+              <button class="complete-button" type="button" aria-pressed="false" data-chapter="chapter-04">
+                <span class="checkmark" aria-hidden="true">✓</span>
+                <span class="button-label">标记完成</span>
+              </button>
+            </header>
+            <div class="chapter-body">
+              <section>
+                <h4>从“消费者”变成“架构师”</h4>
+                <p>以前用 AI，是问一句答一句。现在要学会让 AI 帮助搭建一个“知识骨架”（八维度地图），从被动接收碎片，变成主动构建体系。</p>
+              </section>
+              <section>
+                <h4>“找知识”不等于“拥有知识”</h4>
+                <p>网上搜到的、甚至 AI 生成的，是“世界的知识”；只有经过自己整理、并且能被随时调用的，保存在 Obsidian 里或者喂给 RAG 的，才叫“你的知识”。</p>
+              </section>
+              <section class="chapter-wide">
+                <h4>掌握应对信息焦虑的武器</h4>
+                <p>面对完全陌生的领域，不再像无头苍蝇一样乱撞。手里有了“八维度”这个万能模板，只要套进去，就能在最短时间内对一个行业或学科建立起全貌认知。</p>
+              </section>
+              <aside class="note-box">
+                <span>核心转变</span>
+                <p>从被动接收 AI 给出的答案，转向主动构建、整理并长期保留自己的知识体系。</p>
+              </aside>
+            </div>
+          </article>
+
+          <article class="chapter-card" id="chapter-05" data-search="机房核心实操 Codex 环境 安装 配置 PowerShell 终端 接口文档 API Key 密码 客户端 登录">
+            <header class="chapter-header">
+              <div class="chapter-number">05</div>
+              <div>
+                <p class="chapter-eyebrow">LAB</p>
+                <h3>Codex 环境安装与配置</h3>
+                <p class="chapter-summary">在电脑底层打通大模型的接口。</p>
+              </div>
+              <button class="complete-button" type="button" aria-pressed="false" data-chapter="chapter-05">
+                <span class="checkmark" aria-hidden="true">✓</span>
+                <span class="button-label">标记完成</span>
+              </button>
+            </header>
+            <div class="chapter-body">
+              <section class="chapter-wide">
+                <h4>具体操作步骤</h4>
+                <ol class="source-steps">
+                  <li><span>1</span><div><strong>查阅文档</strong><p>打开 AI 开放平台，点击【接口文档】，找到并选择 Codex。</p></div></li>
+                  <li><span>2</span><div><strong>调出终端</strong><p>在电脑的搜索栏中搜索 <code>PowerShell</code> 并打开。</p></div></li>
+                  <li><span>3</span><div><strong>一键安装</strong><p>将官方提供的那串以 <code>irm -iex</code> 开头的长串代码复制，粘贴到 PowerShell 中，按回车执行。</p></div></li>
+                  <li><span>4</span><div><strong>确认选项</strong><p>屏幕出现提示后，输入数字 <code>1</code>，回车确认安装。</p></div></li>
+                  <li><span>5</span><div><strong>获取 API Key（核心凭证）</strong><p>回到开放平台主页，点击【API Key】选项，创建一个新的 API Key。</p></div></li>
+                  <li><span>6</span><div><strong>配置密钥</strong><p>回到 PowerShell，将刚才复制的 API Key 密码粘贴到代码中，按回车完成绑定。</p></div></li>
+                  <li><span>7</span><div><strong>客户端登录</strong><p>打开桌面端的 ChatGPT，选择使用 API Key 登录，粘贴刚刚保存的密码，即可成功连通底层模型。</p></div></li>
+                </ol>
+              </section>
+              <aside class="note-box security-note">
+                <span>重点注意</span>
+                <p>生成的密码只会出现一次，必须立刻复制并妥善保存。API Key 是使用 AI 的“钥匙”，务必妥善保管，不要泄露。</p>
+              </aside>
+            </div>
+          </article>
+
+          <article class="chapter-card" id="chapter-06" data-search="课后任务 实践作品1 陌生主题 环境 DNA 监测 碳汇核算 合成生物学 Prompt 公式 我是谁 交付物 八维度 两条引用 Obsidian">
+            <header class="chapter-header">
+              <div class="chapter-number">06</div>
+              <div>
+                <p class="chapter-eyebrow">ASSIGNMENT</p>
+                <h3>本课课后任务：实践作品 1</h3>
+                <p class="chapter-summary">利用配好的 Codex，完成一次完整调研并入库。</p>
+              </div>
+              <button class="complete-button" type="button" aria-pressed="false" data-chapter="chapter-06">
+                <span class="checkmark" aria-hidden="true">✓</span>
+                <span class="button-label">标记完成</span>
+              </button>
+            </header>
+            <div class="chapter-body">
+              <section>
+                <h4>任务要求</h4>
+                <p>选择一个陌生主题，参考主题包括环境 DNA 监测、碳汇核算方法、合成生物学等。</p>
+                <div class="prompt-formula">
+                  <span>我是谁</span><b>+</b><span>交付物</span><b>+</b><span>八维度</span>
+                </div>
+                <p class="formula-example">使用 Prompt 公式“我是谁 + 交付物 + 八维度”驱动 AI 生成报告。</p>
+              </section>
+              <section>
+                <h4>完成标准</h4>
+                <ul class="check-list">
+                  <li>报告生成且覆盖八个维度。</li>
+                  <li>至少抽查过 2 条引用的真实性。</li>
+                  <li>报告必须存入 Obsidian 个人知识库。</li>
+                </ul>
+              </section>
+              <aside class="note-box">
+                <span>作业分值</span>
+                <p>完成“八维度”深度调研，画出领域地图，并将资料整理进 Obsidian 个人知识库，作为平时成绩，占 10%。</p>
+              </aside>
+            </div>
+          </article>
+
+          <article class="chapter-card" id="chapter-07" data-search="网页发布 GitHub 使用 代码托管平台 云端网盘 上传代码 公开链接 网站 分享">
+            <header class="chapter-header">
+              <div class="chapter-number">07</div>
+              <div>
+                <p class="chapter-eyebrow">PUBLISH</p>
+                <h3>网页发布：GitHub 的使用</h3>
+                <p class="chapter-summary">将做出来的网站代码上传，让其他人也能访问。</p>
+              </div>
+              <button class="complete-button" type="button" aria-pressed="false" data-chapter="chapter-07">
+                <span class="checkmark" aria-hidden="true">✓</span>
+                <span class="button-label">标记完成</span>
+              </button>
+            </header>
+            <div class="chapter-body">
+              <section>
+                <h4>GitHub 是做什么的？</h4>
+                <p>它是全球最大的代码托管平台，可以理解为程序员的云端网盘。</p>
+                <p>建立好自己感兴趣的网站后，可以把代码上传到 GitHub。上传后，GitHub 会提供一个公开链接，其他人就可以直接访问并使用这个网站。</p>
+              </section>
+              <section>
+                <h4>实操链路</h4>
+                <div class="source-flow github-source-flow">
+                  <span>配好环境<br><small>API Key</small></span><i>→</i>
+                  <span>建立网站代码</span><i>→</i>
+                  <span>上传至 GitHub</span><i>→</i>
+                  <span>分享链接</span>
+                </div>
+              </section>
+              <aside class="note-box">
+                <span>核心作用</span>
+                <p>GitHub 可以用来托管网站代码，并提供公开链接，方便其他人访问和使用你制作的网站。</p>
+              </aside>
+            </div>
+          </article>
+
+          <article class="chapter-card" id="chapter-08" data-search="课后复盘 行动建议 API Key 环境配置 实践作品1 Obsidian GitHub 账号 网页项目">
+            <header class="chapter-header">
+              <div class="chapter-number">08</div>
+              <div>
+                <p class="chapter-eyebrow">REVIEW</p>
+                <h3>课后复盘与行动建议</h3>
+                <p class="chapter-summary">巩固环境配置、完成实践作品，并了解 GitHub。</p>
+              </div>
+              <button class="complete-button" type="button" aria-pressed="false" data-chapter="chapter-08">
+                <span class="checkmark" aria-hidden="true">✓</span>
+                <span class="button-label">标记完成</span>
+              </button>
+            </header>
+            <div class="chapter-body">
+              <section class="chapter-wide" id="project">
+                <h4>行动清单</h4>
+                <ol class="source-steps">
+                  <li><span>1</span><div><strong>巩固环境配置</strong><p>API Key 是使用 AI 的“钥匙”，务必妥善保管，不要泄露。</p></div></li>
+                  <li><span>2</span><div><strong>完成实践作品 1</strong><p>用刚配好的 Codex 跑一次“八维度调研”，并存入 Obsidian。这是要交的作业。</p></div></li>
+                  <li><span>3</span><div><strong>了解 GitHub</strong><p>课后可以尝试注册一个 GitHub 账号，为后续上传自己的网页项目做准备。</p></div></li>
+                </ol>
+              </section>
+            </div>
+          </article>
+        </div>
+
+        <div class="no-results" id="no-results" hidden>
+          <strong>没有找到匹配内容</strong>
+          <p>试试搜索课程中的关键词。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">AI</span>
+      <div><strong>人工智能应用课程笔记</strong><p>获取知识 · 结构化整理 · 永久沉淀</p></div>
+    </div>
+    <div class="footer-meta">
+      <span>Course Notes</span>
+      <a href="#top">回到顶部 ↑</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
